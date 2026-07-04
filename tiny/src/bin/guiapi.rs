@@ -10,11 +10,13 @@ use winapi::um::winuser::{
 #[no_mangle]
 #[allow(non_snake_case)]
 pub fn mainCRTStartup() -> ! {
+    const CAPTION: &[u8] = b"From Rust:\0";
+    const TEXT: &[u8] = b"Minimal example.\0";
     unsafe {
         let desktop = GetDesktopWindow();
         _ = MessageBoxA(desktop,
-            "Minimal example.".as_ptr() as *const i8,
-            "From Rust:".as_ptr() as *const i8,
+            TEXT.as_ptr() as *const i8,
+            CAPTION.as_ptr() as *const i8,
             MB_OK);
             ExitProcess(0);
             unreachable_unchecked();

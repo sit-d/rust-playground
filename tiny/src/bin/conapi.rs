@@ -14,7 +14,7 @@ use winapi::um::{
 #[no_mangle]
 #[allow(non_snake_case)]
 pub fn mainCRTStartup() -> ! {
-    const HELLO: &'static str = "Hello, world!\n\0";
+    const HELLO: &[u8] = b"Hello, world!\n";
     let mut rit: DWORD = 0;
     unsafe {
         let handle = GetStdHandle(STD_OUTPUT_HANDLE);

@@ -31,7 +31,7 @@ extern "system" {
 #[no_mangle]
 #[allow(non_snake_case)]
 pub fn mainCRTStartup() -> isize {
-    const HELLO: &'static str = "Hello, world!\n\0";
+    const HELLO: &[u8] = b"Hello, world!\n";
     let mut rit: u32 = 0;
     unsafe {
         let handle = GetStdHandle(STD_OUTPUT_HANDLE);
